@@ -35,3 +35,11 @@ models/*
 
 reports/*
 !reports/.gitkeep
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python packaging
+*.egg-info/
+dist/
+build/
