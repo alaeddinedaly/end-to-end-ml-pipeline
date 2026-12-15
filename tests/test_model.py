@@ -4,7 +4,7 @@ import pandas as pd
 
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LinearRegression
-
+from src.ml_pipeline.model import create_dummy_model
 from src.ml_pipeline.model import create_model_pipeline
 
 
@@ -37,3 +37,15 @@ def test_pipeline_can_train_and_predict():
 
     assert len(predictions) == len(y)
     assert np.isfinite(predictions).all()
+
+def test_dummy_model_predicts_training_mean():
+    model = create_dummy_model()
+
+    X = np.array([[1], [2], [3], [4]])
+    y = np.array([10, 20, 30, 40])
+
+    model.fit(X, y)
+
+    predictions = model.predict(X)
+
+    assert np.allclose(predictions, 25)
