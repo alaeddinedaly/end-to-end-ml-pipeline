@@ -2,7 +2,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LinearRegression
 from sklearn.dummy import DummyRegressor
 from src.ml_pipeline.preprocessing import create_preprocessor
-
+from sklearn.ensemble import RandomForestRegressor
 
 def create_model_pipeline():
     return Pipeline([
@@ -13,3 +13,21 @@ def create_model_pipeline():
 
 def create_dummy_model():
     return DummyRegressor(strategy="mean")
+
+
+def create_random_forest_model():
+    return RandomForestRegressor(
+        n_estimators=100,
+        random_state=42,
+        n_jobs=-1
+    )
+
+
+def create_regularized_random_forest_model():
+    return RandomForestRegressor(
+        n_estimators=100,
+        max_depth=20,
+        min_samples_leaf=2,
+        random_state=42,
+        n_jobs=-1
+    )

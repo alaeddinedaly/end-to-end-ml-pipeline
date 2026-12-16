@@ -6,7 +6,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LinearRegression
 from src.ml_pipeline.model import create_dummy_model
 from src.ml_pipeline.model import create_model_pipeline
-
+from sklearn.ensemble import RandomForestRegressor
+from src.ml_pipeline.model import create_random_forest_model
+from src.ml_pipeline.model import create_regularized_random_forest_model
 
 def test_create_model_pipeline():
     model = create_model_pipeline()
@@ -49,3 +51,35 @@ def test_dummy_model_predicts_training_mean():
     predictions = model.predict(X)
 
     assert np.allclose(predictions, 25)
+
+
+def test_create_random_forest_model():
+    model = create_random_forest_model()
+
+    assert isinstance(model, RandomForestRegressor)
+    assert model.n_estimators == 100
+    assert model.random_state == 42
+    assert model.n_jobs == -1
+
+
+def test_random_forest_can_train_and_predict():
+    model = create_random_forest_model()
+
+    X = [[1, 2], [2, 3], [3, 4], [4, 5]]
+    y = [10, 20, 30, 40]
+
+    model.fit(X, y)
+    predictions = model.predict(X)
+
+    assert len(predictions) == 4
+
+
+def test_create_regularized_random_forest_model():
+    model = create_regularized_random_forest_model()
+
+    assert isinstance(model, RandomForestRegressor)
+    assert model.n_estimators == 100
+    assert model.max_depth == 20
+    assert model.min_samples_leaf == 2
+    assert model.random_state == 42
+    assert model.n_jobs == -1
