@@ -7,3 +7,5 @@ joblib
 pytest
 jupyterlab
 ipykernel
+fastapi
+uvicorn
