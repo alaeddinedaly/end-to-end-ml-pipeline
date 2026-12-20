@@ -44,3 +44,9 @@ def create_engineered_random_forest_model():
             n_jobs=-1
         ))
     ])
+
+def create_production_model():
+    return Pipeline([
+        ("preprocessor", create_preprocessor()),
+        ("regressor", create_regularized_random_forest_model())
+    ])

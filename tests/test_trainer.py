@@ -18,7 +18,7 @@ def test_train_model_returns_fitted_pipeline():
     model = train_model(X, y)
 
     assert isinstance(model, Pipeline)
-    assert hasattr(model.named_steps["regressor"], "coef_")
+    assert hasattr(model.named_steps["regressor"], "estimators_")
 
 
 def test_trained_model_can_predict():
