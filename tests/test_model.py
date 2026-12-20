@@ -83,3 +83,41 @@ def test_create_regularized_random_forest_model():
     assert model.min_samples_leaf == 2
     assert model.random_state == 42
     assert model.n_jobs == -1
+
+def test_engineered_random_forest_model():
+    from src.ml_pipeline.model import create_engineered_random_forest_model
+    from src.ml_pipeline.feature_engineering import HousingFeatureEngineer
+
+    model = create_engineered_random_forest_model()
+
+    assert isinstance(model, Pipeline)
+    assert isinstance(
+        model.named_steps["feature_engineering"],
+        HousingFeatureEngineer
+    )
+    assert isinstance(
+        model.named_steps["regressor"],
+        RandomForestRegressor
+    )
+
+
+def test_engineered_random_forest_can_train_and_predict():
+    import pandas as pd
+
+    from src.ml_pipeline.model import create_engineered_random_forest_model
+
+    X = pd.DataFrame({
+        "AveRooms": [5.0, 4.0, 6.0, 3.0, 7.0],
+        "AveBedrms": [1.0, 2.0, 1.5, 1.0, 2.0],
+        "AveOccup": [2.0, 4.0, 3.0, 2.0, 3.5]
+    })
+
+    y = pd.Series([2.0, 1.5, 3.0, 1.0, 3.5])
+
+    model = create_engineered_random_forest_model()
+    model.fit(X, y)
+
+    predictions = model.predict(X)
+
+    assert len(predictions) == len(y)
+    assert all(pd.notna(predictions))

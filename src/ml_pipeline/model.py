@@ -3,6 +3,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.dummy import DummyRegressor
 from src.ml_pipeline.preprocessing import create_preprocessor
 from sklearn.ensemble import RandomForestRegressor
+from src.ml_pipeline.feature_engineering import HousingFeatureEngineer
 
 def create_model_pipeline():
     return Pipeline([
@@ -31,3 +32,15 @@ def create_regularized_random_forest_model():
         random_state=42,
         n_jobs=-1
     )
+
+def create_engineered_random_forest_model():
+    return Pipeline([
+        ("feature_engineering", HousingFeatureEngineer()),
+        ("regressor", RandomForestRegressor(
+            n_estimators=100,
+            max_depth=20,
+            min_samples_leaf=2,
+            random_state=42,
+            n_jobs=-1
+        ))
+    ])
