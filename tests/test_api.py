@@ -3,7 +3,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 from src.ml_pipeline.api.main import app
-
+from fastapi.testclient import TestClient
+from src.ml_pipeline.api.main import app
+from src.ml_pipeline.api.service import PredictionService
 
 VALID_INPUT = {
     "MedInc": 8.3252,
@@ -116,3 +118,16 @@ def test_prediction_handles_internal_errors(client, monkeypatch, caplog):
     # But developers should see the error in server logs.
     assert "Prediction failed." in caplog.text
     assert "Internal model failure" in caplog.text
+
+
+def test_application_fails_to_start_without_model(monkeypatch, tmp_path):
+    missing_model = tmp_path / "missing_model.joblib"
+
+    monkeypatch.setattr(
+        "src.ml_pipeline.api.main.PredictionService",
+        lambda: PredictionService(model_path=missing_model),
+    )
+
+    with pytest.raises(FileNotFoundError):
+        with TestClient(app):
+            pass

@@ -1,8 +1,8 @@
 
 from pathlib import Path
-
+import pytest
 import src.ml_pipeline.api.service as service_module
-
+from src.ml_pipeline.api.service import PredictionService
 
 def test_service_uses_default_model_path(monkeypatch):
     loaded_paths = []
@@ -47,3 +47,12 @@ def test_service_uses_explicit_model_path(monkeypatch):
     service_module.PredictionService(model_path=custom_path)
 
     assert loaded_paths == [custom_path]
+
+def test_service_fails_when_model_artifact_is_missing(tmp_path):
+    missing_model_path = tmp_path / "missing_model.joblib"
+
+    with pytest.raises(
+        FileNotFoundError,
+        match="Model file not found",
+    ):
+        PredictionService(model_path=missing_model_path)
